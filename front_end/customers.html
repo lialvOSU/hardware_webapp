@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <div>
+    <a href="homepage.html" class="back-button">Back</a>
+    </div>
+
+    <h1>Customers</h1>
+
+   
+    <div>
+        <input type="text" id="searchBar" placeholder="Type here to search for customer">
+        <button>Search</button>
+    </div>
+
+   
+    <div>
+        <button >Sort</button>
+    </div>
+
+    <div>
+        <button>Add New Customer</button>
+    </div>
+
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Joined</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Tom</td>
+                <td>10/21/2025</td>
+                <td>Member</td>
+                <td>
+                    <button>Edit</button>
+                    <button id="deleteButton">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Bill</td>
+                <td>10/21/2025</td>
+                <td>Member</td>
+                <td>
+                    <button>Edit</button>
+                    <button id="deleteButton">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Christa</td>
+                <td>10/21/2025</td>
+                <td>New</td>
+                <td>
+                    <button>Edit</button>
+                    <button id="deleteButton">Delete</button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+<script src="deleteButton.js"></script>
+
+</body>
+</html>

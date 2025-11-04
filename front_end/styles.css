@@ -1,0 +1,68 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #040404;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #b3b3b3;
+}
+
+td {
+    background-color: #b3b3b3;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007BFF;
+    color: white;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Input and Search Bar */
+input[type="text"] {
+    padding: 10px;
+    font-size: 14px;
+    margin-right: 10px;
+    width: 200px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.back-button{
+    float: left;
+    margin: 4px;
+    padding: 6px 12px;
+}
+
+.box {
+    border: 2px solid #333;  
+    padding: 15px;           
+    margin: 15px 0;           
+    border-radius: 8px;       
+    background-color: #b3b3b3; 
+}
