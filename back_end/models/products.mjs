@@ -26,6 +26,7 @@ function createModel(){
         quantity: {type: Number, required: true},
         description: {type: String, default: "No additional description"},
         manufacturer: {type: String, default: "Unknown"}, 
+        location: {type:String, default: "Unknown"},
     });
 
     return (mongoose.models[PRODUCT_COLLECTION] || mongoose.model(PRODUCT_COLLECTION, productSchema));
@@ -48,6 +49,30 @@ async function findProducts(){
 }
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
+// Name: findProductsbyID
+// 
+// Arguments: id
+//
+// Returns: Object with ID
+//
+// Description: Function that takes in an ID and displays all content for the object with ID.
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+async function findProductsbyID(id){
+    try{
+    const product = await Product.findById(id);
+    if (product){
+        return product;
+    }
+    if (!product){
+        return null;
+    }
+    }catch(err){
+        throw new Error("Product not found");
+    }
+}
+
+//-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Name: createModel
 // 
 // Arguments: name, quantity, description, manufacturer
@@ -57,9 +82,9 @@ async function findProducts(){
 // Description: Receives the parameters listed above, and creates a new object to add into mongoDB
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 
-const createProduct = async (name, quantity, description, manufacturer)=> {
+const createProduct = async (name, quantity, description, manufacturer, location)=> {
     // Call constructor to create an instance of product
-    const product = new Product({name: name, quantity: quantity, description: description, manufacturer: manufacturer});
+    const product = new Product({name: name, quantity: quantity, description: description, manufacturer: manufacturer, location: location});
     // Call to save object as document in MongoDB
     return product.save();
 }
@@ -80,10 +105,15 @@ const deleteProduct = async (id) => {
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 // Name: editProduct
 // 
-// Arguments: id, JSON object
+// Arguments: id, updateObject
 //
 // Returns: Edited object
 //
-// Description: Uses findByIdandDelete function from mongoose to delete an object when given an ID to the function.
+// Description: Uses findByIdAndUpdate function to insert a JSON object from user, and update the chosen object
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
-export {createConnection, createModel, findProducts, createProduct, deleteProduct};
+const editProduct = async (id, updateObject) => {
+    return await Product.findByIdAndUpdate(id, updateObject);
+}
+
+
+export {createConnection, createModel, findProducts, createProduct, deleteProduct, editProduct, findProductsbyID};
